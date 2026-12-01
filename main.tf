@@ -129,7 +129,8 @@ resource "idsec_cce_azure_entra" "create_entra" {
               identity_trusted_username = var.sca.shared_resources.resource_wif_user_id
             }
           ]
-          add_permissions_to_manage_cluster = try(var.sca.shared_resources.add_permissions_to_manage_cluster, false)
+          addPermissionsToManageCluster     = try(var.sca.shared_resources.add_permissions_to_manage_cluster, false) # new camelCase key
+          add_permissions_to_manage_cluster = try(var.sca.shared_resources.add_permissions_to_manage_cluster, false) # legacy key
         }
       }
     ] : [],
