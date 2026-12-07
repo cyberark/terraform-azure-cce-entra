@@ -86,7 +86,6 @@ variable "cds" {
     shared_resources = optional(object({
       version                 = optional(string)
       entra_app_id            = optional(string)
-      entra_custom_role_id    = optional(string)
       entra_wif_user_id       = optional(string)
       resource_app_id         = optional(string)
       resource_custom_role_id = optional(string)

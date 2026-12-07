@@ -22,7 +22,7 @@ locals {
 locals {
   sca_service_version         = "0.0.4"
   secrets_hub_service_version = "0.0.3"
-  cds_service_version         = "2.1.0"
+  cds_service_version         = "2.1.1"
 }
 
 resource "terraform_data" "service_version_check" {
