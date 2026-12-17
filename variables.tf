@@ -55,7 +55,7 @@ variable "sca" {
 
 
 variable "secrets_hub" {
-  description = "Secrets Hub configuration. When enable is true, shared_resources (the secrets_hub output of the Commons module) is required. This module does not create the Secrets Hub application or custom role; it assigns the Secrets Hub roles at the root management group and registers Secrets Hub in CCE."
+  description = "Secrets Hub configuration. When enable is true, shared_resources (the secrets_hub output of the Commons module) is required. This module does not create the Secrets Hub application or custom role; it assigns the Secrets Hub roles at the root management group and registers Secrets Hub in CCE. create_stores_enabled: Create all secret stores in an enabled state in Secrets Hub. Also affects secret stores discovered after onboarding. Private network Azure Key Vaults are always created as Disabled."
   type = object({
     enable = optional(bool, false)
     shared_resources = optional(object({
@@ -64,8 +64,9 @@ variable "secrets_hub" {
       custom_role_id            = optional(string)
       identity_trusted_username = optional(string)
     }), null)
+    create_stores_enabled = optional(bool, false)
   })
-  default = { enable = false, shared_resources = null }
+  default = { enable = false, shared_resources = null, create_stores_enabled = false }
 
   validation {
     condition = (

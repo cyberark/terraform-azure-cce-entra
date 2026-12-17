@@ -31,7 +31,7 @@ provider "idsec" {
 # Commons: Create the shared Secrets Hub identity (app, service principal, federated credential, custom role)
 module "cce_azure_shared" {
   source      = "cyberark/cce-commons/azure"
-  version     = "0.8.2"
+  version     = "0.9.0"
   entra_id    = var.entra_id
   secrets_hub = { enable = true }
 }
@@ -39,10 +39,11 @@ module "cce_azure_shared" {
 # Entra: Use the Commons output to assign the roles at the root management group and register Secrets Hub in CCE
 module "cce_entra" {
   source   = "cyberark/cce-entra/azure"
-  version  = "0.7.0"
+  version  = "0.8.0"
   entra_id = var.entra_id
   secrets_hub = {
-    enable           = true
-    shared_resources = module.cce_azure_shared.secrets_hub
+    enable                = true
+    shared_resources      = module.cce_azure_shared.secrets_hub
+    create_stores_enabled = true # Create all secret stores in an enabled state in Secrets Hub
   }
 }

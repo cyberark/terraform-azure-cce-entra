@@ -41,7 +41,7 @@ Before using this module, ensure that you have the following information and req
 
 5. **For Secrets Hub**:
    - Secrets Hub is activated on your Idira tenant.
-   - Use the Commons module (`terraform-azure-cce-commons`) version 0.8.1 or later with `secrets_hub = { enable = true }` and pass its `secrets_hub` output as `secrets_hub.shared_resources`. Apply Commons once per tenant.
+   - Use the Commons module (`terraform-azure-cce-commons`) version 0.9.0 or later with `secrets_hub = { enable = true }` and pass its `secrets_hub` output as `secrets_hub.shared_resources`. Apply Commons once per tenant.
    - Azure permissions: Application Administrator, and Owner or User Access Administrator at the root management group.
    - A tenant is onboarded with Secrets Hub at **one scope only**: use either this module (Entra root) or the management-group module, not both.
    - Use either Terraform or the CCE onboarding script for a tenant, not both.
@@ -81,7 +81,7 @@ module "cce_azure_entra" {
   }
   secrets_hub = {
     enable           = true
-    shared_resources = module.cce_azure_shared.secrets_hub  # From terraform-azure-cce-commons (>= 0.8.1); required when Secrets Hub is enabled
+    shared_resources = module.cce_azure_shared.secrets_hub  # From terraform-azure-cce-commons (>= 0.9.0); required when Secrets Hub is enabled
   }
   cds = {
     enable           = true
@@ -102,6 +102,7 @@ module "cce_azure_entra" {
 | `sca.shared_resources.resource_k8s_custom_role_id` | The K8s custom role ID from Commons output (required when `add_permissions_to_manage_cluster` is true). | `string` | `null` | no |
 | `secrets_hub.enable` | Enable Secrets Hub at the root management group | `bool` | `false` | no |
 | `secrets_hub.shared_resources` | Secrets Hub shared resources from the Commons `secrets_hub` output (required when `secrets_hub.enable = true`). Must include `app_id`, `custom_role_id` and `identity_trusted_username`. | `object` | `null` | no |
+| `secrets_hub.create_stores_enabled` | Create all secret stores in an enabled state in Secrets Hub. Also affects secret stores discovered after onboarding. Private network Azure Key Vaults are always created as Disabled. | `bool` | `false` | no |
 | `cds.enable` | Enable Cloud Discovery at Entra scope | `bool` | `false` | no |
 | `cds.shared_resources` | Cloud Discovery shared resources from Commons output (required when cds.enable = true). Must include entra_app_id, entra_wif_user_id, resource_app_id, resource_custom_role_id, resource_wif_user_id. | `object` | `null` | no |
 
